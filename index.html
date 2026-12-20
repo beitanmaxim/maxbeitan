@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Max Beitan | Cellist | Stradivari &amp; Rare Italian Cellos</title>
-<meta name="description" content="Max Beitan, Latvian cellist and founder of Beitan Music Foundation. Performances on Stradivari instruments; advisory on rare Italian instruments." />
+<title>Max Beitan | Concert cellist &amp; cultural curator</title>
+<meta name="description" content="Max Beitan, Concert cellist &amp; cultural curator. Founder of Beitan Music Foundation. Performances on Stradivari instruments; advisory on rare Italian instruments." />
 <link rel="canonical" href="https://maxbeitan.com/" />
 <meta property="og:title" content="Max Beitan" />
-<meta property="og:description" content="Cellist · Founder, Beitan Music Foundation" />
+<meta property="og:description" content="Concert cellist &amp; cultural curator" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Max Beitan" />
 <meta property="og:locale" content="en_GB" />
 <meta property="og:url" content="https://maxbeitan.com" />
 <meta property="og:image" content="https://maxbeitan.com/img/studio-tux-direct.jpg" />
-<meta property="og:image:alt" content="Max Beitan, cellist" />
+<meta property="og:image:alt" content="Max Beitan, Concert cellist &amp; cultural curator" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Max Beitan" />
-<meta name="twitter:description" content="Cellist · Founder, Beitan Music Foundation" />
+<meta name="twitter:description" content="Concert cellist &amp; cultural curator" />
 <meta name="twitter:image" content="https://maxbeitan.com/img/studio-tux-direct.jpg" />
 <meta name="theme-color" content="#111A2E" />
 
@@ -54,7 +54,7 @@
   "@type": "Person",
   "name": "Max Beitan",
   "alternateName": "Maksims Beitāns",
-  "jobTitle": "Cellist",
+  "jobTitle": "Concert cellist & cultural curator",
   "description": "Latvian cellist, composer and founder of the Beitan Music Foundation. Performances on Stradivari instruments; advisory on rare Italian instruments and cultural asset stewardship.",
   "url": "https://maxbeitan.com",
   "image": "https://maxbeitan.com/img/studio-tux-direct.jpg",
@@ -2004,7 +2004,7 @@
 (function () {
   var T = {
     lv: {
-      role: 'Koncertējošs čellists un kultūras kurators',
+      role: 'Čellists un kultūras programmu kurators',
       work: 'Rahmaņinovs · Vocalise', enquiries: 'Koncertu pieteikumi', nyeDate: '31. dec. · Palermo', nyeShort: 'Programma un rezervācija',
       announced: 'Izsludināts', past: 'Noticis', pastHead: 'Notikušie · 2026',
       nyeTitle: 'Jaungada vakars Palazzo Lanza Tomasi',
@@ -2017,7 +2017,7 @@
       gala: 'lv/pasakumi/2026-12-06-maksims-beitans-40-riga/'
     },
     ru: {
-      role: 'Концертирующий виолончелист и куратор культурных проектов',
+      role: 'Виолончелист, куратор культурных программ',
       work: 'Рахманинов · «Вокализ»', enquiries: 'Пригласить на концерт', nyeDate: '31 дек · Палермо', nyeShort: 'Программа и бронирование',
       announced: 'Объявлен', past: 'Состоялся', pastHead: 'Прошедшие · 2026',
       nyeTitle: 'Новогодний вечер в Палаццо Ланца Томази',
@@ -2038,6 +2038,10 @@
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       el.textContent = t[el.getAttribute('data-i18n')]; el.lang = lang;
     });
+    // Title and descriptions follow the language (static tags stay English for crawlers that do not run scripts)
+    document.title = 'Max Beitan | ' + t.role;
+    document.querySelectorAll('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]')
+      .forEach(function (m) { m.content = 'Max Beitan. ' + t.role; });
     document.querySelectorAll('[data-gala]').forEach(function (el) { el.href = t.gala; });
   }
 
