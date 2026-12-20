@@ -493,19 +493,27 @@
   }
   .stage .sub span { color: var(--accent); margin: 0 16px; }
 
-  .hero-acts { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:28px; }
-  .hero-btn, .hero-langs a { font-family:var(--sans); font-size:12px; text-transform:uppercase; text-decoration:none; color:#F4F1EA; }
-  .hero-btn { letter-spacing:.2em; line-height:1.6; padding:13px 26px; border:1px solid var(--accent); background:rgba(17,26,46,.45); transition:background .35s ease,color .35s ease; }
-  .hero-btn:hover { background:var(--accent); color:#111A2E; }
+  .hero-line { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:4px 26px; margin-top:26px; }
+  .hero-play, .hero-enq, .hero-langs a { font-family:var(--sans); color:#F4F1EA; text-decoration:none; text-shadow:0 1px 10px rgba(8,13,26,.9); }
+  .hero-play, .hero-enq { display:inline-flex; align-items:center; min-height:44px; background:none; border:0; padding:0; cursor:pointer; }
+  .hero-play { gap:14px; font-family:var(--serif); font-size:21px; }
+  .hero-enq { gap:8px; font-size:12px; letter-spacing:.2em; text-transform:uppercase; }
+  .hero-ico { position:relative; width:36px; height:36px; border:1px solid var(--accent); border-radius:50%; flex:0 0 auto; }
+  .hero-ico::before { content:""; position:absolute; left:14px; top:11px; border-style:solid; border-width:6px 0 6px 10px; border-color:transparent transparent transparent var(--accent); }
+  .hero-play[aria-pressed="true"] .hero-ico::before { left:12px; width:4px; height:12px; border-width:0 3px; border-color:var(--accent); }
+  .hero-sep { width:1px; height:24px; background:var(--accent); opacity:.6; }
+  .hero-play:hover, .hero-enq:hover { text-decoration:underline; text-decoration-color:var(--accent); text-underline-offset:6px; }
   .hero-langs { display:flex; justify-content:center; gap:4px; margin-top:12px; }
   .hero-langs a { letter-spacing:.2em; padding:8px 12px; border-bottom:1px solid transparent; }
   .hero-langs a[aria-current] { border-color:var(--accent); }
-  .hero-btn:focus-visible, .hero-langs a:focus-visible, .nextup a:focus-visible, .cal-main a:focus-visible, .audio-btn:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
-  .stage .hero-acts.he, .stage .hero-langs.he { transition: opacity 1s ease 1s, transform 1s cubic-bezier(.2,.7,.2,1) 1s; }
+  .hero-play:focus-visible, .hero-enq:focus-visible, .hero-langs a:focus-visible, .nextup a:focus-visible, .cal-main a:focus-visible, .audio-btn:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+  .stage .hero-line.he, .stage .hero-langs.he { transition: opacity 1s ease 1s, transform 1s cubic-bezier(.2,.7,.2,1) 1s; }
   @media (max-width:560px) {
     .stage .sub { letter-spacing:.26em; line-height:1.9; }
-    .hero-acts { flex-direction:column; align-items:center; margin-top:20px; }
-    .hero-btn { width:min(100%,300px); }
+    .hero-line { gap:2px 16px; margin-top:18px; }
+    .hero-play { font-size:19px; gap:10px; }
+    .hero-enq { font-size:11px; letter-spacing:.16em; }
+    .hero-sep { display:none; }
     .stage .scrollcue { display:none; }
   }
   @media (max-height:640px) { .stage .scrollcue { display:none; } }
@@ -1164,9 +1172,12 @@
   <div class="hero-inner">
     <h1 class="name he" aria-label="Max Beitan">Max <em>Beitan</em></h1>
     <p class="sub he" data-i18n="role">Concert cellist &amp; cultural curator</p>
-    <div class="hero-acts he">
-      <a class="hero-btn" href="#vocaliseBtn" id="heroListen" data-i18n="listen">Listen to Vocalise</a>
-      <a class="hero-btn" href="#booking" id="heroBooking" data-i18n="booking">Booking &amp; partnerships</a>
+    <div class="hero-line he">
+      <button class="hero-play" id="heroListen" type="button" aria-pressed="false" aria-controls="vocaliseAudio">
+        <span class="hero-ico" aria-hidden="true"></span><span data-i18n="work">Rachmaninoff · <em>Vocalise</em></span>
+      </button>
+      <span class="hero-sep" aria-hidden="true"></span>
+      <a class="hero-enq" id="heroBooking" href="#booking"><span data-i18n="enquiries">Concert enquiries</span> <span aria-hidden="true">↗</span></a>
     </div>
     <nav class="hero-langs he" aria-label="Language"><a href="?lang=en" data-lang="en" hreflang="en" lang="en">EN</a><a href="?lang=lv" data-lang="lv" hreflang="lv" lang="lv">LV</a><a href="?lang=ru" data-lang="ru" hreflang="ru" lang="ru">RU</a></nav>
   </div>
@@ -1196,21 +1207,20 @@
     padding:13px 26px;white-space:nowrap;transition:background .35s ease,color .35s ease}
   .nextup .go:hover,.nextup .go:focus-visible{background:var(--accent);color:var(--bg)}
   @media(max-width:760px){.nextup-in{flex-direction:column;gap:10px}.nextup{padding:22px 20px}}
-  .nye{border-top:1px solid var(--accent);border-bottom:1px solid var(--accent);padding:34px 20px}
-  .nye .nextup-in{flex-direction:column;gap:12px}
-  .nye .ttl{margin:0;font-size:clamp(26px,4.4vw,40px);max-width:22ch;text-wrap:balance}
-  .nye .desc{margin:0;max-width:56ch;font-family:var(--serif);font-size:19px;line-height:1.45;color:var(--text)}
-  .nye .go{white-space:normal;line-height:1.7;margin-top:6px}
+  .nye{border-top:1px solid var(--accent);border-bottom:1px solid var(--accent);padding:22px 26px}
+  .nye .nextup-in{justify-content:space-between;flex-wrap:wrap;gap:8px 32px}
+  .nye .ttl{margin:0;font-size:clamp(24px,2.8vw,34px);text-wrap:balance}
+  .nye .go{white-space:normal;line-height:1.6;border:0;border-bottom:1px solid var(--accent);padding:12px 0 6px}
+  .nye .go:hover,.nye .go:focus-visible{background:none;color:var(--accent)}
+  @media(max-width:760px){.nye{padding:22px 20px}.nye .nextup-in{justify-content:center}}
   [hidden]{display:none !important}
   @media(max-width:760px){#calendar .cal-row{grid-template-columns:minmax(0,1fr)}#calendar .cal-tickets{white-space:normal}}
 </style>
 <section class="nextup nye" aria-labelledby="nyeTitle" data-until="2027-01-01T00:00:00+01:00" data-screen-label="New Year's Eve">
   <div class="nextup-in">
-    <span class="tag" data-i18n="next">Next concert</span>
+    <span class="tag" data-i18n="nyeDate">31 Dec &middot; Palermo</span>
     <h2 class="ttl" id="nyeTitle" data-i18n="nyeTitle">New Year’s Eve at Palazzo Lanza Tomasi</h2>
-    <span class="meta" data-i18n="nyeMeta">31 December 2026 &middot; 21:00 &middot; Via Butera 28, Palermo</span>
-    <p class="desc" data-i18n="nyeDesc">A reception and tour of the palazzo with Duchess Nicoletta Lanza Tomasi, and a performance by Max Beitan.</p>
-    <a class="go" href="https://musicavivatours.com/" target="_blank" rel="noopener noreferrer" data-i18n="nyeCta">Programme &amp; reservations — Musica Viva Tours</a>
+    <a class="go" href="https://musicavivatours.com/" target="_blank" rel="noopener noreferrer"><span data-i18n="nyeShort">Programme &amp; reservations</span> <span aria-hidden="true">↗</span></a>
   </div>
 </section>
 
@@ -1995,8 +2005,8 @@
   var T = {
     lv: {
       role: 'Koncertējošs čellists un kultūras kurators',
-      listen: 'Klausīties “Vocalise”', booking: 'Koncerti un sadarbība',
-      next: 'Tuvākais koncerts', announced: 'Izsludināts', past: 'Noticis', pastHead: 'Notikušie · 2026',
+      work: 'Rahmaņinovs · Vocalise', enquiries: 'Koncertu pieteikumi', nyeDate: '31. dec. · Palermo', nyeShort: 'Programma un rezervācija',
+      announced: 'Izsludināts', past: 'Noticis', pastHead: 'Notikušie · 2026',
       nyeTitle: 'Jaungada vakars Palazzo Lanza Tomasi',
       nyeMeta: '2026. gada 31. decembris · 21:00 · Via Butera 28, Palermo',
       nyeDesc: 'Pieņemšana un ekskursija pa pili kopā ar hercogieni Nikoletu Lancu Tomazi un Maksima Beitāna uzstāšanās.',
@@ -2008,8 +2018,8 @@
     },
     ru: {
       role: 'Концертирующий виолончелист и куратор культурных проектов',
-      listen: 'Слушать «Вокализ»', booking: 'Приглашения и партнёрство',
-      next: 'Ближайший концерт', announced: 'Объявлен', past: 'Состоялся', pastHead: 'Прошедшие · 2026',
+      work: 'Рахманинов · «Вокализ»', enquiries: 'Пригласить на концерт', nyeDate: '31 дек · Палермо', nyeShort: 'Программа и бронирование',
+      announced: 'Объявлен', past: 'Состоялся', pastHead: 'Прошедшие · 2026',
       nyeTitle: 'Новогодний вечер в Палаццо Ланца Томази',
       nyeMeta: '31 декабря 2026 · 21:00 · Via Butera 28, Палермо',
       nyeDesc: 'Приём и экскурсия по палаццо с герцогиней Николеттой Ланца Томази, выступление Макса Бейтана.',
@@ -2031,11 +2041,14 @@
     document.querySelectorAll('[data-gala]').forEach(function (el) { el.href = t.gala; });
   }
 
-  // Listen: play the existing Vocalise player and move keyboard focus to it
-  var player = document.getElementById('vocaliseAudio'), playBtn = document.getElementById('vocaliseBtn');
-  document.getElementById('heroListen').addEventListener('click', function () {
+  // Hero play/pause drives the one existing Vocalise player
+  var player = document.getElementById('vocaliseAudio'), heroPlay = document.getElementById('heroListen');
+  heroPlay.addEventListener('click', function () {
+    if (!player.paused) { player.pause(); return; }
     var p = player.play(); if (p) p.catch(function () {});
-    playBtn.focus({ preventScroll: true });
+  });
+  ['play', 'pause'].forEach(function (type) {
+    player.addEventListener(type, function () { heroPlay.setAttribute('aria-pressed', String(!player.paused)); });
   });
   document.getElementById('heroBooking').addEventListener('click', function () {
     var field = document.querySelector('#booking input:not([type="hidden"]):not([type="checkbox"])');
