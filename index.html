@@ -91,22 +91,17 @@
       "location": { "@type": "Place", "name": "Grand Hotel Kempinski Riga, Grand Ballroom",
         "address": { "@type": "PostalAddress", "streetAddress": "Aspazijas bulvāris 22", "addressLocality": "Rīga", "addressCountry": "LV" } },
       "performer": { "@type": "Person", "name": "Max Beitan", "url": "https://maxbeitan.com" },
-      "organizer": { "@type": "Organization", "name": "Beitan Music Foundation", "url": "https://beitanmusicfoundation.org" },
-      "offers": [
-        { "@type": "Offer", "name": "TixFox", "url": "https://tixfox.co/e/gA4QFmC4Fe", "price": "45.00", "priceCurrency": "EUR", "availability": "https://schema.org/InStock" },
-        { "@type": "Offer", "name": "Biļešu Serviss", "url": "https://www.bilesuserviss.lv/ru/tickets/3UHHQHMCIQ/maksims-beitans-jubilejas-koncerts-40", "price": "47.00", "priceCurrency": "EUR", "availability": "https://schema.org/InStock" }
-      ]
+      "organizer": { "@type": "Organization", "name": "Beitan Music Foundation", "url": "https://beitanmusicfoundation.org" }
     },
     {
       "@type": "MusicEvent",
-      "name": "Max Beitan — New Year’s Eve Celebration",
+      "name": "New Year’s Eve at Palazzo Lanza Tomasi",
       "image": "https://maxbeitan.com/img/studio-tux-direct.jpg",
-      "startDate": "2026-12-31",
-      "endDate": "2026-12-31",
+      "startDate": "2026-12-31T21:00:00+01:00",
       "eventStatus": "https://schema.org/EventScheduled",
       "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-      "location": { "@type": "Place", "name": "Palazzo Lanza",
-        "address": { "@type": "PostalAddress", "addressLocality": "Palermo", "addressCountry": "IT" } },
+      "location": { "@type": "Place", "name": "Palazzo Lanza Tomasi",
+        "address": { "@type": "PostalAddress", "streetAddress": "Via Butera 28", "addressLocality": "Palermo", "addressCountry": "IT" } },
       "performer": { "@type": "Person", "name": "Max Beitan", "url": "https://maxbeitan.com" }
     },
     {
@@ -497,6 +492,23 @@
     text-shadow: 0 1px 12px rgba(0,0,0,.6);
   }
   .stage .sub span { color: var(--accent); margin: 0 16px; }
+
+  .hero-acts { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:28px; }
+  .hero-btn, .hero-langs a { font-family:var(--sans); font-size:12px; text-transform:uppercase; text-decoration:none; color:#F4F1EA; }
+  .hero-btn { letter-spacing:.2em; line-height:1.6; padding:13px 26px; border:1px solid var(--accent); background:rgba(17,26,46,.45); transition:background .35s ease,color .35s ease; }
+  .hero-btn:hover { background:var(--accent); color:#111A2E; }
+  .hero-langs { display:flex; justify-content:center; gap:4px; margin-top:12px; }
+  .hero-langs a { letter-spacing:.2em; padding:8px 12px; border-bottom:1px solid transparent; }
+  .hero-langs a[aria-current] { border-color:var(--accent); }
+  .hero-btn:focus-visible, .hero-langs a:focus-visible, .nextup a:focus-visible, .cal-main a:focus-visible, .audio-btn:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+  .stage .hero-acts.he, .stage .hero-langs.he { transition: opacity 1s ease 1s, transform 1s cubic-bezier(.2,.7,.2,1) 1s; }
+  @media (max-width:560px) {
+    .stage .sub { letter-spacing:.26em; line-height:1.9; }
+    .hero-acts { flex-direction:column; align-items:center; margin-top:20px; }
+    .hero-btn { width:min(100%,300px); }
+    .stage .scrollcue { display:none; }
+  }
+  @media (max-height:640px) { .stage .scrollcue { display:none; } }
 
   /* hero entrance */
   .he { opacity:0; transform: translateY(26px); }
@@ -1151,15 +1163,20 @@
   <div class="veil"></div>
   <div class="hero-inner">
     <h1 class="name he" aria-label="Max Beitan">Max <em>Beitan</em></h1>
-    <p class="sub he">Cellist <span>·</span> Founder</p>
+    <p class="sub he" data-i18n="role">Concert cellist &amp; cultural curator</p>
+    <div class="hero-acts he">
+      <a class="hero-btn" href="#vocaliseBtn" id="heroListen" data-i18n="listen">Listen to Vocalise</a>
+      <a class="hero-btn" href="#booking" id="heroBooking" data-i18n="booking">Booking &amp; partnerships</a>
+    </div>
+    <nav class="hero-langs he" aria-label="Language"><a href="?lang=en" data-lang="en" hreflang="en" lang="en">EN</a><a href="?lang=lv" data-lang="lv" hreflang="lv" lang="lv">LV</a><a href="?lang=ru" data-lang="ru" hreflang="ru" lang="ru">RU</a></nav>
   </div>
   <div class="scrollcue"><span class="line"></span></div>
 </section>
 
 
 
-<!-- ────────── NEXT CONCERT ──────────
-     One upcoming engagement. Update or remove it the day after the event. -->
+<!-- ────────── NEW YEAR'S EVE ──────────
+     Hidden automatically once data-until has passed (see the script at the end). -->
 <style>
   .nextup{position:relative;z-index:3;background:var(--panel);
     border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:20px 26px}
@@ -1179,17 +1196,21 @@
     padding:13px 26px;white-space:nowrap;transition:background .35s ease,color .35s ease}
   .nextup .go:hover,.nextup .go:focus-visible{background:var(--accent);color:var(--bg)}
   @media(max-width:760px){.nextup-in{flex-direction:column;gap:10px}.nextup{padding:22px 20px}}
+  .nye{border-top:1px solid var(--accent);border-bottom:1px solid var(--accent);padding:34px 20px}
+  .nye .nextup-in{flex-direction:column;gap:12px}
+  .nye .ttl{margin:0;font-size:clamp(26px,4.4vw,40px);max-width:22ch;text-wrap:balance}
+  .nye .desc{margin:0;max-width:56ch;font-family:var(--serif);font-size:19px;line-height:1.45;color:var(--text)}
+  .nye .go{white-space:normal;line-height:1.7;margin-top:6px}
+  [hidden]{display:none !important}
+  @media(max-width:760px){#calendar .cal-row{grid-template-columns:minmax(0,1fr)}#calendar .cal-tickets{white-space:normal}}
 </style>
-<section class="nextup" aria-label="Next concert" data-screen-label="Next concert">
+<section class="nextup nye" aria-labelledby="nyeTitle" data-until="2027-01-01T00:00:00+01:00" data-screen-label="New Year's Eve">
   <div class="nextup-in">
-    <span class="tag">Next concert</span>
-    <a class="ttl" href="events/2026-12-06-max-beitan-40-riga/">40th Anniversary <em>Gala</em></a>
-    <span class="meta">Sun 6 December &middot; 18:00 &middot; Grand Ballroom, Grand Hotel Kempinski Riga</span>
-    <span class="acts">
-      <a class="go" href="events/2026-12-06-max-beitan-40-riga/">Programme</a>
-      <a class="go" href="https://tixfox.co/e/gA4QFmC4Fe" target="_blank" rel="noopener noreferrer" aria-label="Tickets via TixFox, 45 EUR (opens in a new tab)">TixFox</a>
-      <a class="go" href="https://www.bilesuserviss.lv/ru/tickets/3UHHQHMCIQ/maksims-beitans-jubilejas-koncerts-40?utm_source=maxbeitan&amp;utm_medium=site&amp;utm_campaign=gala40-20261206&amp;utm_content=home" target="_blank" rel="noopener noreferrer" aria-label="Tickets via Biļešu Serviss, 47 EUR (opens in a new tab)">Biļešu Serviss</a>
-    </span>
+    <span class="tag" data-i18n="next">Next concert</span>
+    <h2 class="ttl" id="nyeTitle" data-i18n="nyeTitle">New Year’s Eve at Palazzo Lanza Tomasi</h2>
+    <span class="meta" data-i18n="nyeMeta">31 December 2026 &middot; 21:00 &middot; Via Butera 28, Palermo</span>
+    <p class="desc" data-i18n="nyeDesc">A reception and tour of the palazzo with Duchess Nicoletta Lanza Tomasi, and a performance by Max Beitan.</p>
+    <a class="go" href="https://musicavivatours.com/" target="_blank" rel="noopener noreferrer" data-i18n="nyeCta">Programme &amp; reservations — Musica Viva Tours</a>
   </div>
 </section>
 
@@ -1377,30 +1398,31 @@
     <span class="ttl">Signature engagements · 2026</span>
     <span class="rule"></span>
   </div>
-  <div class="cal-list reveal stagger">
-    <div class="cal-row">
-      <div class="cal-date">Dec<b>06</b></div>
-      <div class="cal-main">
-        <h3><a class="cal-link" href="events/2026-12-06-max-beitan-40-riga/">40th Anniversary Gala</a></h3>
-        <p class="cal-desc">Max Beitan marks his 40th birthday on stage with friends and colleagues: Baroque music, virtuoso classics, opera, Argentine tango and jazz.</p>
-        <div class="venue">Grand Ballroom &middot; Grand Hotel Kempinski Riga<span class="cal-status is-announced">Announced</span>
-          <a class="cal-tickets" href="events/2026-12-06-max-beitan-40-riga/">Programme &amp; tickets <span aria-hidden="true">&rarr;</span></a>
-        </div>
-      </div>
-    </div>
-    <div class="cal-row">
+  <div class="cal-list reveal stagger" id="calUpcoming">
+    <div class="cal-row" id="nyeRow" data-until="2027-01-01T00:00:00+01:00">
       <div class="cal-date">Dec<b>31</b></div>
       <div class="cal-main">
-        <h3>New Year’s Eve Celebration</h3>
-        <div class="venue">Palazzo Lanza &middot; Palermo, Italy<span class="cal-status is-announced">Announced</span>
-          <a class="cal-tickets" href="mailto:pr@maxbeitan.com?subject=New%20Year%E2%80%99s%20Eve%20Celebration%20RSVP">RSVP / Enquiries <span aria-hidden="true">&rarr;</span></a>
+        <h3 data-i18n="nyeTitle">New Year’s Eve at Palazzo Lanza Tomasi</h3>
+        <p class="cal-desc" data-i18n="nyeDesc">A reception and tour of the palazzo with Duchess Nicoletta Lanza Tomasi, and a performance by Max Beitan.</p>
+        <div class="venue"><span data-i18n="nyeMeta">31 December 2026 &middot; 21:00 &middot; Via Butera 28, Palermo</span><span class="cal-status is-announced" data-i18n="announced">Announced</span>
+          <a class="cal-tickets" href="https://musicavivatours.com/" target="_blank" rel="noopener noreferrer" data-i18n="nyeCta">Programme &amp; reservations — Musica Viva Tours</a>
         </div>
       </div>
     </div>
   </div>
 
-  <p class="cal-sub">Past · 2026</p>
+  <p class="cal-sub" id="past" data-i18n="pastHead">Past · 2026</p>
   <div class="cal-list cal-past reveal stagger">
+    <div class="cal-row is-past">
+      <div class="cal-date">Dec<b>06</b></div>
+      <div class="cal-main">
+        <h3><a class="cal-link" href="events/2026-12-06-max-beitan-40-riga/" data-i18n="galaTitle" data-gala>40th Anniversary Gala</a></h3>
+        <p class="cal-desc" data-i18n="galaDesc">Max Beitan marks his 40th birthday on stage with friends and colleagues: Baroque music, virtuoso classics, opera, Argentine tango and jazz.</p>
+        <div class="venue">Grand Ballroom &middot; Grand Hotel Kempinski Riga<span class="cal-status" data-i18n="past">Past</span>
+          <a class="cal-tickets" href="events/2026-12-06-max-beitan-40-riga/" data-i18n="programme" data-gala>Programme <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+    </div>
     <div class="cal-row is-past">
       <div class="cal-date">Oct<b>03</b></div>
       <div class="cal-main">
@@ -1966,6 +1988,73 @@
       mailtoFallback();
     });
   }
+</script>
+<script>
+/* LV / RU for the blocks on the first screen and in the 2026 December calendar (?lang=lv|ru); the rest of the page is English. */
+(function () {
+  var T = {
+    lv: {
+      role: 'Koncertējošs čellists un kultūras kurators',
+      listen: 'Klausīties “Vocalise”', booking: 'Koncerti un sadarbība',
+      next: 'Tuvākais koncerts', announced: 'Izsludināts', past: 'Noticis', pastHead: 'Notikušie · 2026',
+      nyeTitle: 'Jaungada vakars Palazzo Lanza Tomasi',
+      nyeMeta: '2026. gada 31. decembris · 21:00 · Via Butera 28, Palermo',
+      nyeDesc: 'Pieņemšana un ekskursija pa pili kopā ar hercogieni Nikoletu Lancu Tomazi un Maksima Beitāna uzstāšanās.',
+      nyeCta: 'Programma un rezervācija — Musica Viva Tours',
+      galaTitle: 'Jubilejas galā koncerts “40”',
+      galaDesc: 'Maksims Beitāns savu 40. dzimšanas dienu sagaidīja uz skatuves kopā ar draugiem un kolēģiem: baroks, virtuozā klasika, opera, argentīniešu tango un džezs.',
+      programme: 'Programma →',
+      gala: 'lv/pasakumi/2026-12-06-maksims-beitans-40-riga/'
+    },
+    ru: {
+      role: 'Концертирующий виолончелист и куратор культурных проектов',
+      listen: 'Слушать «Вокализ»', booking: 'Приглашения и партнёрство',
+      next: 'Ближайший концерт', announced: 'Объявлен', past: 'Состоялся', pastHead: 'Прошедшие · 2026',
+      nyeTitle: 'Новогодний вечер в Палаццо Ланца Томази',
+      nyeMeta: '31 декабря 2026 · 21:00 · Via Butera 28, Палермо',
+      nyeDesc: 'Приём и экскурсия по палаццо с герцогиней Николеттой Ланца Томази, выступление Макса Бейтана.',
+      nyeCta: 'Программа и бронирование — Musica Viva Tours',
+      galaTitle: 'Юбилейный гала-концерт «40»',
+      galaDesc: 'Макс Бейтан встретил 40-летие на сцене вместе с друзьями и коллегами: барокко, виртуозная классика, опера, аргентинское танго и джаз.',
+      programme: 'Программа →',
+      gala: 'ru/sobytiya/2026-12-06-maksim-beitan-40-riga/'
+    }
+  };
+  var q = new URLSearchParams(location.search).get('lang');
+  var lang = T.hasOwnProperty(q) ? q : 'en', t = T[lang];
+  var current = document.querySelector('.hero-langs a[data-lang="' + lang + '"]');
+  if (current) current.setAttribute('aria-current', 'true');
+  if (t) {
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      el.textContent = t[el.getAttribute('data-i18n')]; el.lang = lang;
+    });
+    document.querySelectorAll('[data-gala]').forEach(function (el) { el.href = t.gala; });
+  }
+
+  // Listen: play the existing Vocalise player and move keyboard focus to it
+  var player = document.getElementById('vocaliseAudio'), playBtn = document.getElementById('vocaliseBtn');
+  document.getElementById('heroListen').addEventListener('click', function () {
+    var p = player.play(); if (p) p.catch(function () {});
+    playBtn.focus({ preventScroll: true });
+  });
+  document.getElementById('heroBooking').addEventListener('click', function () {
+    var field = document.querySelector('#booking input:not([type="hidden"]):not([type="checkbox"])');
+    if (field) field.focus({ preventScroll: true });
+  });
+
+  // After the event it is no longer shown as upcoming
+  var row = document.getElementById('nyeRow');
+  if (Date.now() >= Date.parse(row.getAttribute('data-until'))) {
+    document.querySelector('.nye').hidden = true;
+    row.classList.add('is-past');
+    var status = row.querySelector('.cal-status');
+    status.classList.remove('is-announced');
+    status.textContent = t ? t.past : 'Past';
+    row.querySelector('.cal-tickets').remove();
+    document.querySelector('.cal-past').prepend(row);
+    document.getElementById('calUpcoming').hidden = true;
+  }
+})();
 </script>
 </body>
 </html>
