@@ -986,6 +986,7 @@
     background: var(--gold); transform: scaleX(var(--f, 0)); transform-origin: left center; opacity: var(--f, 0);
   }
   html.hero-off .stage .photo-img { animation-play-state: paused; }   /* the slow zoom sleeps off screen */
+  .stage .name .name-letters { display: block; }
   .stage .name .w  { display: inline-block; white-space: nowrap; }
   .stage .name .ch { display: inline-block; will-change: transform; }
   /* Pinned "practices": the section fills the viewport only while the pin is active (desktop, fine pointer) */
@@ -1883,11 +1884,15 @@
         if (n.nodeType === 3) n.replaceWith(wrap(n.nodeValue));
         else if (n.nodeType === 1) walk(n);
       });
-      walk(h1);                                           // aria-label on the <h1> carries the name
+      // The mask lives on an inner box, not on the <h1>: a clip-path on the <h1> also cut its ::before halo
+      // (the soft shade behind the name) into a hard-edged band while the letters travelled.
+      const inner = document.createElement('span'); inner.className = 'name-letters';
+      inner.append(...h1.childNodes); h1.append(inner);
+      walk(inner);                                        // aria-label on the <h1> carries the name
       h1.classList.remove('he');                          // the CSS fade is replaced by the letter reveal
-      h1.style.clipPath = 'inset(-0.4em -0.6em 0 -0.6em)'; // mask while the letters travel; removed afterwards
+      inner.style.clipPath = 'inset(-0.4em -0.6em 0 -0.6em)'; // mask while the letters travel; removed afterwards
       gsap.set(letters, { yPercent: 105, opacity: 0 });
-      const done = () => { gsap.set(letters, { clearProps: 'transform,opacity,willChange' }); h1.style.clipPath = ''; };
+      const done = () => { gsap.set(letters, { clearProps: 'transform,opacity,willChange' }); inner.style.clipPath = ''; };
       const play = () => gsap.to(letters, {
         yPercent: 0, opacity: 1, duration: 0.8, ease: 'power3.out', stagger: 0.04, delay: 0.1, onComplete: done
       });
